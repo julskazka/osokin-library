@@ -280,7 +280,12 @@ new ResizeObserver(entries=>{
 document.fonts.ready.then(schedule);
 try{
  if(window.OSOKIN_CATALOG){items=window.OSOKIN_CATALOG;}
- else{const response=await fetch('data/episodes.json?v=20261113-fears3',{cache:'no-store'});if(!response.ok)throw Error('catalog');items=await response.json();}
+ else{const response=await fetch('data/episodes.json?v=20261129-live21',{cache:'no-store'});if(!response.ok)throw Error('catalog');items=await response.json();}
+ // The 21st episode was published on 29 Nov. A previously cached catalog
+ // may still mark it hidden; use its genuine product ID to distinguish it.
+ if(!Array.isArray(items))throw Error('INVALID_CATALOG');
+ items=items.map(item=>item.order===21&&item.product_id==='1TnkPJ4HQ6TT0vJXzLT3Mw'
+  ? {...item,hidden:false}:item);
  if(pendingOrder!==null&&!items.some(item=>item.order===pendingOrder&&!item.is_free))forgetPendingPayment();
  await refresh(embedded);
  if(embedded&&connected)startPurchaseRecheck(3000);
