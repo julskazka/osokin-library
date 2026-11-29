@@ -269,3 +269,16 @@ html > body {
 /* Telegram and MAX support actions: stacked in one column on all screen widths. */
 #osokin-mvp .support-action { flex-direction:column; align-items:center; gap:12px; }
 #osokin-mvp .support-action .support-button { width:100%; min-width:0; max-width:360px; text-align:center; }
+
+/* Approved Celestial Chancery seal, restored only for the 21st tree crystal. */
+#osokin-mvp .constellation .orbit-node[data-order="21"] .orbit-disc svg.crystal-heaven-decree {
+  display:block;
+  width:30px!important;
+  height:30px!important;
+  max-width:88%;
+  max-height:88%;
+  color:#f2d394;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 0 3px rgba(245,198,112,.3));
+}
