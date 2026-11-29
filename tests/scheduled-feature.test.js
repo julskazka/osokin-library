@@ -47,7 +47,7 @@ test('approved Energy Exchange promotion is identical in main and sole preview',
   assert.ok(!page.includes('Ожидаем подтверждение оплаты'));
   assert.ok(page.includes('Написать в поддержку в Telegram'));
   assert.ok(page.includes('Написать в поддержку в МАХ'));
-  assert.ok(page.includes('<script type="module" src="src/app.js?v=20261126-no-pending-banner"></script>'));
+  assert.ok(page.includes('<script type="module" src="src/app.js?v=20261129-live21"></script>'));
   assert.ok(!page.includes('OSOKIN_CATALOG'));
  }
 });
@@ -70,4 +70,7 @@ test('SDK entitlements, ownership checks and the no-popup rule remain intact',()
  assert.ok(app.includes("const state=await accessProvider.refresh(items,{forceRefresh})"));
  assert.ok(!app.includes('window.confirm('));
  assert.ok(!app.includes('Ожидаем подтверждение оплаты'));
+ assert.ok(app.includes("data/episodes.json?v=20261129-live21"));
+ assert.ok(app.includes("item.order===21&&item.product_id==='1TnkPJ4HQ6TT0vJXzLT3Mw'"));
+ assert.ok(app.includes("? {...item,hidden:false}:item"));
 });
