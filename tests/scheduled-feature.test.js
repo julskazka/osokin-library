@@ -47,7 +47,7 @@ test('approved Energy Exchange promotion is identical in main and sole preview',
   assert.ok(!page.includes('Ожидаем подтверждение оплаты'));
   assert.ok(page.includes('Написать в поддержку в Telegram'));
   assert.ok(page.includes('Написать в поддержку в МАХ'));
-  assert.ok(page.includes('<script type="module" src="src/app.js?v=20261129-live21"></script>'));
+  assert.ok(page.includes('<script type="module" src="src/app.js?v=20261129-heaven-icon"></script>'));
   assert.ok(!page.includes('OSOKIN_CATALOG'));
  }
 });
@@ -73,4 +73,19 @@ test('SDK entitlements, ownership checks and the no-popup rule remain intact',()
  assert.ok(app.includes("data/episodes.json?v=20261129-live21"));
  assert.ok(app.includes("item.order===21&&item.product_id==='1TnkPJ4HQ6TT0vJXzLT3Mw'"));
  assert.ok(app.includes("? {...item,hidden:false}:item"));
+});
+
+test('21st crystal shows the exact approved heavenly decree and not generic sparkles',()=>{
+ const css=readFileSync(new URL('../assets/design-2.css',import.meta.url),'utf8');
+ assert.ok(app.includes("'небесная канцелярия':'custom-heaven-decree'"));
+ assert.ok(app.includes("if(symbol==='custom-heaven-decree')"));
+ assert.ok(app.includes('class="crystal-heaven-decree"'));
+ assert.ok(app.includes('A sealed heavenly decree with wings, rather than a generic document.'));
+ assert.ok(app.includes('M23.2 18.5H40.8V42.2'));
+ assert.ok(app.includes('m32 37.3 1 2.1'));
+ assert.ok(css.includes('.orbit-node[data-order="21"] .orbit-disc svg.crystal-heaven-decree'));
+ for(const html of [main,preview]) {
+  assert.ok(html.includes('src="src/app.js?v=20261129-heaven-icon"'));
+  assert.ok(html.includes('href="assets/design-2.css?v=20261129-heaven-icon"'));
+ }
 });
