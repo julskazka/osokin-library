@@ -26,6 +26,7 @@ const topicSymbols={
  'как просить, чтобы было дано':'hand-heart',
  'доверие вселенной':'heart-handshake',
  'энергообмен':'repeat-2',
+ 'небесная канцелярия':'custom-heaven-decree',
  'другая ветка реальности':'git-fork',
  'места силы (единый канал)':'mountain',
  'места силы (по городам)':'map-pin',
@@ -53,6 +54,20 @@ const crystalIcon=title=>{
    <path d="M8 12.8c2.2-2.1 5.8-2.1 8 0-2.2 2.1-5.8 2.1-8 0Z"/>
    <circle cx="12" cy="12.8" r="1.2"/>
   </svg>`;
+ if(symbol==='custom-heaven-decree') return `
+  <svg class="crystal-heaven-decree" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- A sealed heavenly decree with wings, rather than a generic document. -->
+      <path d="M31.8 5.5 33.2 9.8 37.5 11.2 33.2 12.6 31.8 16.8 30.4 12.6 26.1 11.2 30.4 9.8Z" fill="currentColor"/>
+      <path d="M22.5 21.3C16.3 16.8 10.7 17.3 5.5 20.1c3.5 8.7 8.6 13.1 16.7 13.2M21.9 27.6C15.3 25.9 10.4 26.5 7.7 29.1c3.9 6.6 8.2 8.9 14.5 7.8M22 34.6c-5.1 1.5-8.4 4.3-9.4 7.1 4.8 3.3 8.5 3.6 12.3 1" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" opacity=".88"/>
+      <path d="M41.5 21.3c6.2-4.5 11.8-4 17-1.2-3.5 8.7-8.6 13.1-16.7 13.2M42.1 27.6c6.6-1.7 11.5-1.1 14.2 1.5-3.9 6.6-8.2 8.9-14.5 7.8M42 34.6c5.1 1.5 8.4 4.3 9.4 7.1-4.8 3.3-8.5 3.6-12.3 1" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" opacity=".88"/>
+      <path d="M23.2 18.5H40.8V42.2c0 2.3-2.2 4-4.8 4H28c-2.6 0-4.8-1.7-4.8-4V18.5Z" fill="#a56a29" fill-opacity=".32" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M27.5 24.2h9M27.5 28.2h9M27.5 32.2h5" stroke="#ffebbd" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M32 35.1a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4Z" fill="#e6b660" stroke="#ffebbd" stroke-width="1.3"/>
+      <path d="m32 37.3 1 2.1 2.3.3-1.7 1.7.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.7 2.3-.3Z" fill="#5d382e"/>
+      <path d="m28.3 45-2.2 7.5 5.5-3.1M35.7 45l2.2 7.5-5.5-3.1" stroke="#ffde91" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M16 13.5 17 16l2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1ZM48 13.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z" fill="currentColor" opacity=".78"/>
+    </svg>
+ `;
  if(symbol==='custom-no-entry') return `
   <svg class="crystal-no-entry" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
    <circle cx="12" cy="12" r="8"/>
