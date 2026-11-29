@@ -278,17 +278,4 @@
     }catch(_){show('Не удалось открыть эфир. Попробуйте ещё раз.');}
   });
 })();
-</script><script src="assets/lucide.js"></script><script type="module" id="osokin-preview-catalog-21">
-try{
-  const response=await fetch('data/episodes.json',{cache:'no-store'});
-  if(!response.ok)throw Error('catalog');
-  const episodes=await response.json();
-  if(!Array.isArray(episodes))throw Error('invalid catalog');
-  window.OSOKIN_CATALOG=episodes.map(episode=>
-    episode.order===21?{...episode,hidden:false}:episode
-  );
-}catch(error){
-  console.error('Не удалось загрузить тестовый каталог',error);
-}
-await import('./src/app.js?v=20261126-no-pending-banner');
-</script></body></html>
+</script><script src="assets/lucide.js"></script><script type="module" src="src/app.js?v=20261126-no-pending-banner"></script></body></html>
