@@ -69,7 +69,7 @@ const crystalIcon=title=>{
       <path d="M16 13.5 17 16l2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1ZM48 13.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z" fill="currentColor" opacity=".78"/>
     </svg>
  `;
- if(symbol==='custom-future') return `<svg class="crystal-future" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8.5 33.4 12.3 37.2 13.7 33.4 15.1 32 18.9 30.6 15.1 26.8 13.7 30.6 12.3Z" fill="currentColor" stroke="none" opacity=".95"/><path d="M8 33c6.3-9.2 14.5-13 24-13s17.7 3.8 24 13c-6.3 9.2-14.5 13-24 13S14.3 42.2 8 33Z" stroke-width="2.8"/><circle cx="32" cy="33" r="8" fill="currentColor" fill-opacity=".12" stroke-width="2.4"/><circle cx="32" cy="33" r="3" fill="currentColor" stroke="none"/><path d="M17 16l3 4M47 16l-3 4M24 49l-2 4M40 49l2 4" stroke-width="2" opacity=".75"/></svg>`;
+ if(symbol==='custom-future') return `<svg class="crystal-future" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 32c7-10 15-15 25-15s18 5 25 15c-7 10-15 15-25 15S14 42 7 32Z" stroke-width="2.8"/><circle cx="32" cy="32" r="9" stroke-width="2.5"/><circle cx="32" cy="32" r="4" fill="currentColor" stroke="none"/></svg>`;
  if(symbol==='custom-no-entry') return `
   <svg class="crystal-no-entry" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
    <circle cx="12" cy="12" r="8"/>
