@@ -96,13 +96,13 @@
   #osokin-mvp .osokin-featured-divider{margin-top:16px}
 }
 
-/* Preview only: a larger copy of the real Energy Exchange crystal from the tree.
+/* Preview only: a larger copy of the Future workshop crystal from the tree.
    No shared stylesheet or public page changes. */
 #osokin-mvp #osokin-featured-preview{
-  background:radial-gradient(ellipse 52% 47% at 50% 40%,rgba(223,178,186,.12),transparent 74%);
+  background:radial-gradient(ellipse 52% 47% at 50% 40%,rgba(142,207,225,.12),transparent 74%);
 }
 #osokin-mvp #osokin-featured-preview .osokin-featured-orb{
-  --topic:#dfb2ba;
+  --topic:#8ecfe1;
   width:clamp(78px,23vw,104px);
   height:clamp(78px,23vw,104px);
   border:0;
@@ -115,7 +115,7 @@
   content:none;
 }
 #osokin-mvp #osokin-featured-preview .osokin-featured-orb .orbit-disc{
-  --topic:#dfb2ba;
+  --topic:#8ecfe1;
   display:grid;
   place-items:center;
   position:relative;
@@ -127,7 +127,7 @@
   border-radius:50%;
   color:var(--topic);
   background:#202338;
-  box-shadow:inset 0 0 16px rgba(0,0,0,.35),0 0 18px rgba(223,178,186,.19);
+  box-shadow:inset 0 0 16px rgba(0,0,0,.35),0 0 18px rgba(142,207,225,.19);
   opacity:1;
 }
 #osokin-mvp #osokin-featured-preview .osokin-featured-orb .orbit-disc::after{
@@ -139,143 +139,49 @@
   opacity:.18;
   pointer-events:none;
 }
-#osokin-mvp #osokin-featured-preview .osokin-featured-orb .orbit-disc svg[data-lucide]{
+#osokin-mvp #osokin-featured-preview .osokin-featured-orb .orbit-disc svg.crystal-future{
   display:block;
   position:relative;
   z-index:1;
-  width:44px!important;
-  height:44px!important;
+  width:65px!important;
+  height:65px!important;
   max-width:68%;
   max-height:68%;
   stroke:currentColor;
   stroke-width:1.8!important;
-  filter:drop-shadow(0 0 8px rgba(223,178,186,.28));
+  filter:drop-shadow(0 0 8px rgba(142,207,225,.28));
 }
 #osokin-mvp #osokin-featured-preview .osokin-featured-link:hover .orbit-disc,
 #osokin-mvp #osokin-featured-preview .osokin-featured-link:focus-visible .orbit-disc{
-  box-shadow:0 0 0 4px rgba(223,178,186,.12),0 0 25px rgba(223,178,186,.4),inset 0 0 16px rgba(0,0,0,.3);
+  box-shadow:0 0 0 4px rgba(142,207,225,.12),0 0 25px rgba(142,207,225,.4),inset 0 0 16px rgba(0,0,0,.3);
 }
 #osokin-mvp #osokin-featured-preview .osokin-featured-link.purchased .orbit-disc{
   background:color-mix(in srgb,var(--topic) 22%,#202338);
-  box-shadow:0 0 0 4px rgba(223,178,186,.15),0 0 22px rgba(223,178,186,.38);
+  box-shadow:0 0 0 4px rgba(142,207,225,.15),0 0 22px rgba(142,207,225,.38);
 }
 #osokin-mvp #osokin-featured-preview .osokin-featured-title{
   color:#faeccb;
 }
+#osokin-mvp .constellation .orbit-node[data-order="22"] .orbit-disc > svg.crystal-future{width:38px!important;height:38px!important;max-width:83%!important;max-height:83%!important;}
 </style></head><body><main id="osokin-mvp"><div class="device"><section id="om-hero" class="hero new-cover" aria-label="Информация про вас"><img class="new-cover-image" src="assets/info-cover.webp?v=20261113" alt="Информация про вас"></section><div class="content"><p id="integration-status" role="status" hidden></p><section class="profile" aria-label="Профиль"><span class="avatar" aria-hidden="true">Г</span><div>Гость<small>Демо-режим · тестовые покупки</small></div></section><details class="demo"><summary>Тестовые статусы покупок</summary><label>Сценарий <select id="scenario"><option value="none">Без покупок</option><option value="some" selected>Несколько покупок</option><option value="all">Все куплены</option></select></label><div id="purchases"></div><button id="refresh">Обновить доступ</button><small>Статусы действуют только в этой демоверсии.</small></details><div class="access-tools" hidden><button id="refresh-access" type="button" hidden aria-hidden="true">Обновить доступ</button></div><section class="library-intro" aria-labelledby="library-intro-heading">
 <h2 id="library-intro-heading">Выберите то, что важно сейчас</h2>
 <p>Нажмите на тему, чтобы прочитать описание и открыть запись.</p>
 <div class="library-hints">
 <div><span class="hint-crystal free" aria-hidden="true"></span><span><strong>Бесплатные</strong> — смотрите сразу</span></div>
 <div><span class="hint-crystal locked" aria-hidden="true"></span><span><strong>Платные</strong> — стоимость перед оплатой</span></div>
-<div><span class="hint-crystal available" aria-hidden="true"></span><span><strong>Купленные вами</strong> — оплачивать снова не нужно</span></div></div></section><div class="filter-row"><select id="episode-filter" aria-label="Фильтр эфиров"></select><p id="count" role="status" aria-live="polite"></p></div><section class="library-progress" aria-label="Прогресс открытия библиотеки"><div class="library-progress-heading"><span class="library-progress-title">Моя коллекция эфиров</span><strong id="library-progress-value">0%</strong></div><div class="library-progress-track" id="library-progress-bar" role="progressbar" aria-label="Доля открытых эфиров" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="library-progress-fill" class="library-progress-fill"></span></div><div class="library-progress-foot"><span>0%</span><span id="library-progress-detail">0 эфиров открыто</span><span>100%</span></div></section><div class="map-legend"><span><i class="hint-crystal free" aria-hidden="true"></i>Бесплатный</span><span><i class="hint-crystal available" aria-hidden="true"></i>Куплен</span><span><i class="hint-crystal locked" aria-hidden="true"></i>Не куплен</span></div><section id="osokin-featured-preview" aria-label="Акция — Энергообмен">
-  <span class="osokin-featured-label">АКЦИЯ</span>
-  <a class="osokin-featured-link" href="https://t.me/Info_aboutyou_bot/aboutme?startapp=a_57iuUfK9hyQxGGxIq8MJOV_lp" data-order="19" data-product-id="36WpPgzVQWIAvD1ZZOfGuh" data-purchase-page-id="57iuUfK9hyQxGGxIq8MJOV" data-access-page-id="00p307rCx7h7LLT4xy7Tqm" data-access-url="https://t.me/Info_aboutyou_bot/aboutme?startapp=a_00p307rCx7h7LLT4xy7Tqm_lp" aria-label="Энергообмен — открыть страницу эфира">
+<div><span class="hint-crystal available" aria-hidden="true"></span><span><strong>Купленные вами</strong> — оплачивать снова не нужно</span></div></div></section><div class="filter-row"><select id="episode-filter" aria-label="Фильтр эфиров"></select><p id="count" role="status" aria-live="polite"></p></div><section class="library-progress" aria-label="Прогресс открытия библиотеки"><div class="library-progress-heading"><span class="library-progress-title">Моя коллекция эфиров</span><strong id="library-progress-value">0%</strong></div><div class="library-progress-track" id="library-progress-bar" role="progressbar" aria-label="Доля открытых эфиров" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="library-progress-fill" class="library-progress-fill"></span></div><div class="library-progress-foot"><span>0%</span><span id="library-progress-detail">0 эфиров открыто</span><span>100%</span></div></section><div class="map-legend"><span><i class="hint-crystal free" aria-hidden="true"></i>Бесплатный</span><span><i class="hint-crystal available" aria-hidden="true"></i>Куплен</span><span><i class="hint-crystal locked" aria-hidden="true"></i>Не куплен</span></div><section id="osokin-featured-preview" aria-label="Новинка — Практикум: подсмотреть в своё будущее">
+  <span class="osokin-featured-label">НОВИНКА</span>
+  <a class="osokin-featured-link" href="https://t.me/Info_aboutyou_bot/aboutme?startapp=a_11jlxfM6KniV4i1rMb4YY4_lp" data-order="22" data-product-id="1h2GWkrZXOiqf7egP6oihO" data-purchase-page-id="11jlxfM6KniV4i1rMb4YY4" data-access-page-id="1Eld7lKUSfg3MVxRUVKwKv" data-access-url="https://t.me/Info_aboutyou_bot/aboutme?startapp=a_1Eld7lKUSfg3MVxRUVKwKv_lp" aria-label="Практикум: подсмотреть в своё будущее — открыть страницу эфира">
     <div class="osokin-featured-orb" aria-hidden="true">
-      <span class="orbit-disc"><i data-lucide="repeat-2"></i></span>
+      <span class="orbit-disc"><svg class="crystal-future" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="31" r="20" fill="currentColor" fill-opacity=".08" stroke-width="1.7"/><path d="M17 33q15-18 30 0-15 18-30 0Z" stroke-width="1.8"/><circle cx="32" cy="33" r="6.4" fill="currentColor" fill-opacity=".17" stroke-width="1.5"/><path d="M32 29.5 33 32l2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z" fill="#eafaff" stroke="none"/><path d="M20 49 15 56h34l-5-7M21 56h22" stroke-width="1.8"/><path d="M32 12V6M29 9h6M10 15l1.5 3.5L15 20l-3.5 1.5L10 25l-1.5-3.5L5 20l3.5-1.5Z M54 10l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="currentColor" stroke-width=".8"/><path d="M18 22a16 16 0 0 1 7-6M48 40a16 16 0 0 1-6 7" stroke="#eafaff" stroke-opacity=".7" stroke-width="1.5"/></svg></span>
       <span class="osokin-featured-owned-mark" aria-hidden="true" hidden>✓</span>
     </div>
-    <span class="osokin-featured-title">Энергообмен</span>
+    <span class="osokin-featured-title">Практикум: подсмотреть в своё будущее</span>
   </a>
-  <span class="osokin-featured-access-note" role="status" hidden></span>
   <div class="osokin-featured-divider" aria-hidden="true"><span></span></div>
 </section><div id="om-screen"></div><h2 class="guide-section-title" id="guide-heading">Как пользоваться приложением</h2><section class="library-guide" aria-labelledby="guide-heading"><div class="guide-list">
 <details><summary><span class="guide-index">01</span><span>Как выбрать эфир</span><span class="guide-plus">+</span></summary><div class="guide-answer">Выберите интересующую тему. Внутри — описание записи и, если предусмотрены, тайм-коды нужных фрагментов.</div></details>
 <details><summary><span class="guide-index">02</span><span>Бесплатные и платные записи</span><span class="guide-plus">+</span></summary><div class="guide-answer">Бесплатные открываются сразу. Стоимость платной записи указана перед оплатой. После покупки эфир появится среди доступных вам.</div></details>
 <details><summary><span class="guide-index">03</span><span>Где найти купленное</span><span class="guide-plus">+</span></summary><div class="guide-answer">Вернитесь в библиотеку через тот же аккаунт Telegram или MAX, с которого покупали. Выберите фильтр «Доступные мне». Ссылка на запись также приходит после оплаты.</div></details>
 <details><summary><span class="guide-index">04</span><span>Если доступ не появился</span><span class="guide-plus">+</span></summary><div class="guide-answer">Закройте и заново откройте библиотеку из аккаунта, в котором совершали покупку. Не оплачивайте повторно: свяжитесь с поддержкой, назовите эфир и приложите чек или номер заказа.</div></details>
-</div></section><div class="support-action"><a class="support-button" href="https://t.me/m/DQivDEyUMDEy" target="_blank" rel="noopener noreferrer">Написать в поддержку в Telegram</a><a class="support-button" href="https://max.ru/u/f9LHodD0cOLH63lWkikU5w9f0X88vK2rYo8PIRSTydXIFiH7N0UIQFKwMr4" target="_blank" rel="noopener noreferrer">Написать в поддержку в МАХ</a></div><p class="footer">Демонстрация интерфейса. Реальные покупки не проверяются.</p></div></div></main><script id="osokin-preview-energy-controller">
-(() => {
-  const section=document.getElementById('osokin-featured-preview');
-  if(!section)return;
-  const link=section.querySelector('.osokin-featured-link');
-  const mark=section.querySelector('.osokin-featured-owned-mark');
-  const note=section.querySelector('.osokin-featured-access-note');
-  if(!link||!mark||!note)return;
-  const sdk=window.notibot;
-  const embedded=window.parent!==window;
-  const order=Number(link.dataset.order);
-  const purchaseUrl=link.getAttribute('href');
-  const accessUrl=link.dataset.accessUrl;
-  const pendingKey='osokin-pending-episode-v1';
-  let verified=false,owned=false,confirmUntil=0,request=null;
-  const show=text=>{note.textContent=text;note.hidden=!text;};
-  const pending=()=>{
-    try {
-      const record=JSON.parse(sessionStorage.getItem(pendingKey)||'null');
-      return record?.order===order&&Date.now()-record.at>=0&&Date.now()-record.at<15*60*1000;
-    } catch(_) { return false; }
-  };
-  const remember=()=>{try{sessionStorage.setItem(pendingKey,JSON.stringify({order,at:Date.now()}));}catch(_){}};
-  const forget=()=>{
-    try {
-      const record=JSON.parse(sessionStorage.getItem(pendingKey)||'null');
-      if(record?.order===order)sessionStorage.removeItem(pendingKey);
-    } catch(_){}
-  };
-  function update(isOwned){
-    verified=true;
-    owned=Boolean(isOwned);
-    mark.hidden=!owned;
-    link.classList.toggle('purchased',owned);
-    link.href=owned?accessUrl:purchaseUrl;
-    link.setAttribute('aria-label',owned?'Энергообмен — куплен, открыть эфир':'Энергообмен — открыть страницу эфира');
-    if(owned)forget();
-    show('');
-  }
-  if(embedded){
-    document.addEventListener('osokin:entitlements-updated',event=>{
-      const orders=event.detail?.purchasedOrders;
-      if(Array.isArray(orders))update(orders.includes(order));
-    });
-    document.addEventListener('osokin:entitlements-reset',()=>{
-      verified=false;owned=false;mark.hidden=true;link.classList.remove('purchased');
-      link.href=purchaseUrl;show('');confirmUntil=0;
-    });
-    if(Array.isArray(window.OSOKIN_VERIFIED_ACCESS?.purchasedOrders)){
-      update(window.OSOKIN_VERIFIED_ACCESS.purchasedOrders.includes(order));
-    }
-  }
-  async function checkBeforeOpen(){
-    if(verified)return true;
-    if(request)return request;
-    if(typeof sdk?.getPurchasedProducts!=='function')return false;
-    const task=(async()=>{
-      let timer;
-      try{
-        const ids=await Promise.race([
-          sdk.getPurchasedProducts({forceRefresh:true}),
-          new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),9000);})
-        ]);
-        if(!Array.isArray(ids)||ids.some(id=>typeof id!=='string'))return false;
-        update(ids.includes(link.dataset.productId));
-        return true;
-      }catch(_){return false;}
-      finally{clearTimeout(timer);}
-    })();
-    request=task;
-    try{return await task;}finally{if(request===task)request=null;}
-  }
-  link.addEventListener('click',async event=>{
-    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!embedded)return;
-    event.preventDefault();
-    if(typeof sdk?.openLink!=='function'){show('Откройте эфир внутри Notibot.');return;}
-    if(!verified){
-      show('Проверяем доступ…');
-      if(!await checkBeforeOpen()){show('Не удалось проверить доступ. Попробуйте ещё раз.');return;}
-    }
-    if(!owned&&pending()){
-      if(Date.now()>confirmUntil){
-        confirmUntil=Date.now()+30000;
-        show('Если оплата прошла, не оплачивайте повторно. Если оплаты не было, нажмите на кристалл ещё раз.');
-        return;
-      }
-      confirmUntil=0;
-    }
-    try{
-      if(!owned)remember();
-      sdk.openLink('https://t.me/post#'+encodeURIComponent(owned?link.dataset.accessPageId:link.dataset.purchasePageId));
-    }catch(_){show('Не удалось открыть эфир. Попробуйте ещё раз.');}
-  });
-})();
-</script><script src="assets/lucide.js"></script><script type="module" src="src/app.js?v=20261129-heaven-icon"></script></body></html>
+</div></section><div class="support-action"><a class="support-button" href="https://t.me/m/DQivDEyUMDEy" target="_blank" rel="noopener noreferrer">Написать в поддержку в Telegram</a><a class="support-button" href="https://max.ru/u/f9LHodD0cOLH63lWkikU5w9f0X88vK2rYo8PIRSTydXIFiH7N0UIQFKwMr4" target="_blank" rel="noopener noreferrer">Написать в поддержку в МАХ</a></div><p class="footer">Демонстрация интерфейса. Реальные покупки не проверяются.</p></div></div></main><script src="assets/lucide.js"></script><script type="module" src="src/app-preview-future.js?v=20261207-future1"></script></body></html>
