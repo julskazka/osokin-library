@@ -163,6 +163,22 @@
   color:#faeccb;
 }
 #osokin-mvp .constellation .orbit-node[data-order="22"] .orbit-disc > svg.crystal-future{width:38px!important;height:38px!important;max-width:83%!important;max-height:83%!important;}
+
+/* Preview only: luminous future eye, with stronger halo for the featured crystal. */
+#osokin-mvp #osokin-featured-preview .osokin-featured-orb .orbit-disc{
+  background:radial-gradient(circle at 50% 48%,rgba(142,207,225,.15),#202338 70%);
+  box-shadow:inset 0 0 17px rgba(142,207,225,.16),0 0 12px rgba(142,207,225,.48),0 0 30px rgba(142,207,225,.25);
+}
+#osokin-mvp #osokin-featured-preview .osokin-featured-orb .orbit-disc svg.crystal-future{
+  color:#b9ecf7;
+  filter:drop-shadow(0 0 3px rgba(187,239,255,.9)) drop-shadow(0 0 9px rgba(111,208,240,.65));
+}
+#osokin-mvp .constellation .orbit-node[data-order="22"] .orbit-disc > svg.crystal-future{
+  filter:drop-shadow(0 0 2px rgba(142,207,225,.72)) drop-shadow(0 0 5px rgba(142,207,225,.36));
+}
+#osokin-mvp .constellation .orbit-node[data-order="22"].locked .orbit-disc > svg.crystal-future{
+  filter:drop-shadow(0 0 2px rgba(142,207,225,.28));
+}
 </style></head><body><main id="osokin-mvp"><div class="device"><section id="om-hero" class="hero new-cover" aria-label="Информация про вас"><img class="new-cover-image" src="assets/info-cover.webp?v=20261113" alt="Информация про вас"></section><div class="content"><p id="integration-status" role="status" hidden></p><section class="profile" aria-label="Профиль"><span class="avatar" aria-hidden="true">Г</span><div>Гость<small>Демо-режим · тестовые покупки</small></div></section><details class="demo"><summary>Тестовые статусы покупок</summary><label>Сценарий <select id="scenario"><option value="none">Без покупок</option><option value="some" selected>Несколько покупок</option><option value="all">Все куплены</option></select></label><div id="purchases"></div><button id="refresh">Обновить доступ</button><small>Статусы действуют только в этой демоверсии.</small></details><div class="access-tools" hidden><button id="refresh-access" type="button" hidden aria-hidden="true">Обновить доступ</button></div><section class="library-intro" aria-labelledby="library-intro-heading">
 <h2 id="library-intro-heading">Выберите то, что важно сейчас</h2>
 <p>Нажмите на тему, чтобы прочитать описание и открыть запись.</p>
