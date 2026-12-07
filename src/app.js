@@ -26,6 +26,7 @@ const topicSymbols={
  'как просить, чтобы было дано':'hand-heart',
  'доверие вселенной':'heart-handshake',
  'энергообмен':'repeat-2',
+ 'практикум: подсмотреть в своё будущее':'custom-future',
  'небесная канцелярия':'custom-heaven-decree',
  'другая ветка реальности':'git-fork',
  'места силы (единый канал)':'mountain',
@@ -68,6 +69,7 @@ const crystalIcon=title=>{
       <path d="M16 13.5 17 16l2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1ZM48 13.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z" fill="currentColor" opacity=".78"/>
     </svg>
  `;
+ if(symbol==='custom-future') return `<svg class="crystal-future" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 32c7-10 15-15 25-15s18 5 25 15c-7 10-15 15-25 15S14 42 7 32Z" stroke-width="2.8"/><circle cx="32" cy="32" r="9" stroke-width="2.5"/><circle cx="32" cy="32" r="4" fill="currentColor" stroke="none"/></svg>`;
  if(symbol==='custom-no-entry') return `
   <svg class="crystal-no-entry" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
    <circle cx="12" cy="12" r="8"/>
@@ -181,7 +183,19 @@ function schedule(){
  if(frame)return;
  frame=requestAnimationFrame(()=>{frame=0;layout();});
 }
+// Featured item uses exactly the same access state as the tree.
+function renderFeatured(){
+ const link=$('.osokin-featured-link');
+ const e=items.find(item=>item.order===22);
+ if(!link||!e||Number(link.dataset.order)!==22)return;
+ const owned=purchased.has(e.order);
+ link.classList.toggle('purchased',owned);
+ link.querySelector('.osokin-featured-owned-mark').hidden=!owned;
+ link.href=destination(e,purchased,false);
+ link.setAttribute('aria-label',e.title+(owned?' — куплен, открыть эфир':' — открыть страницу эфира'));
+}
 function render(){
+ renderFeatured();
  const publicItems=items.filter(e=>!e.hidden);
  const visible=selectEpisodes(publicItems,filter,purchased);
  $('#episode-filter').value=filter;
@@ -255,12 +269,13 @@ $('#refresh-access').addEventListener('click',()=>{void refresh(true);});
 window.addEventListener('focus',refreshAfterReturn);
 window.addEventListener('pageshow',event=>{if(event.persisted)refreshAfterReturn();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(refreshTimer);purchaseRecheck.stop();}else refreshAfterReturn();});
-$('#om-screen').addEventListener('click',event=>{
- const link=event.target.closest('a.orbit-node');
+document.addEventListener('click',event=>{
+ const link=event.target.closest('#om-screen a.orbit-node, #osokin-featured-preview .osokin-featured-link[data-order="22"]');
  if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
  event.preventDefault();
  if(embedded&&!connected){showMessage('Попробуйте ещё раз через несколько секунд.');return;}
  const episode=items.find(e=>e.order===Number(link.dataset.order));
+ if(!episode){showMessage('Каталог ещё загружается. Попробуйте ещё раз.');return;}
  if(embedded&&!episode.is_free&&accessState!=='ready'){updateStatus();return;}
  if(embedded&&!episode.is_free&&!purchased.has(episode.order)&&pendingOrder===episode.order){
   if(repurchaseOrder!==episode.order||Date.now()>=repurchaseConfirmUntil){
@@ -278,7 +293,7 @@ $('#om-screen').addEventListener('click',event=>{
    const isPurchase=!episode.is_free&&!purchased.has(episode.order);
    if(isPurchase){rememberPendingPayment(episode.order);startPurchaseRecheck(3000);}
    sdk.openLink(destination(episode,purchased,true));
-  }else window.location.assign(link.href);
+  }else window.location.assign(destination(episode,purchased,false));
  }catch(error){showMessage('Не удалось открыть эфир. Попробуйте ещё раз.');}
 });
 // Telegram WebView may change a scroll area's HEIGHT during scrolling.
@@ -295,12 +310,16 @@ new ResizeObserver(entries=>{
 document.fonts.ready.then(schedule);
 try{
  if(window.OSOKIN_CATALOG){items=window.OSOKIN_CATALOG;}
- else{const response=await fetch('data/episodes.json?v=20261129-live21',{cache:'no-store'});if(!response.ok)throw Error('catalog');items=await response.json();}
+ else{const response=await fetch('data/episodes.json?v=20261207-live22',{cache:'no-store'});if(!response.ok)throw Error('catalog');items=await response.json();}
  // The 21st episode was published on 29 Nov. A previously cached catalog
  // may still mark it hidden; use its genuine product ID to distinguish it.
  if(!Array.isArray(items))throw Error('INVALID_CATALOG');
  items=items.map(item=>item.order===21&&item.product_id==='1TnkPJ4HQ6TT0vJXzLT3Mw'
   ? {...item,hidden:false}:item);
+ // Recover episode 22 if a previously cached catalog was supplied.
+ const publishedEpisode={"order":22,"title":"Практикум: подсмотреть в своё будущее","description":"","is_free":false,"hidden":false,"purchase_url":"https://t.me/Info_aboutyou_bot/aboutme?startapp=a_11jlxfM6KniV4i1rMb4YY4_lp","access_url":"https://t.me/Info_aboutyou_bot/aboutme?startapp=a_1Eld7lKUSfg3MVxRUVKwKv_lp","purchase_page_id":"11jlxfM6KniV4i1rMb4YY4","access_page_id":"1Eld7lKUSfg3MVxRUVKwKv","product_id":"1h2GWkrZXOiqf7egP6oihO"};
+ if(items.some(e=>e.order===22&&e.product_id!==publishedEpisode.product_id))throw Error('CATALOG_ORDER_CONFLICT');
+ if(!items.some(e=>e.order===22))items=items.concat(publishedEpisode);
  if(pendingOrder!==null&&!items.some(item=>item.order===pendingOrder&&!item.is_free))forgetPendingPayment();
  await refresh(embedded);
  if(embedded&&connected)startPurchaseRecheck(3000);
