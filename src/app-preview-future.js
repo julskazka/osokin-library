@@ -94,9 +94,8 @@ const expandCombo=orders=>{
  if(result.has(comboOffer.order))for(const order of comboOrders)result.add(order);
  return result;
 };
-const comboProductUrl=e=>"https://t.me/Info_aboutyou_bot/aboutme?startapp="+'p_'+e.product_id+'_lp';
+// A purchased bundle unlocks the same internal episode pages as individual purchases.
 const featuredDestination=(e,internal=false)=>{
- if(hasCombo())return comboProductUrl(e);
  if(purchased.has(e.order))return destination(e,purchased,internal);
  return internal?'https://t.me/post#'+encodeURIComponent(comboOffer.purchase_page_id):comboOffer.purchase_url;
 };
