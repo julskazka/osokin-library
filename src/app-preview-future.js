@@ -85,6 +85,21 @@ const crystalIcon=title=>{
 };
 let items=[],purchased=new Set(),filter=filters[0],frame;
 const demoProvider=provider;
+// The bundle is an entitlement only, never a 26th episode in the catalog.
+const comboOffer={"order":26,"product_id":"3kpRugMZ9kcqGz5uB8hHTH","purchase_page_id":"7Echtd95a3DKgSgkR75adL","purchase_url":"https://t.me/Info_aboutyou_bot/aboutme?startapp=a_7Echtd95a3DKgSgkR75adL_lp","is_free":false};
+const comboOrders=[23,25];
+const hasCombo=()=>purchased.has(comboOffer.order);
+const expandCombo=orders=>{
+ const result=new Set(orders);
+ if(result.has(comboOffer.order))for(const order of comboOrders)result.add(order);
+ return result;
+};
+const comboProductUrl=e=>"https://t.me/Info_aboutyou_bot/aboutme?startapp="+'p_'+e.product_id+'_lp';
+const featuredDestination=(e,internal=false)=>{
+ if(hasCombo())return comboProductUrl(e);
+ if(purchased.has(e.order))return destination(e,purchased,internal);
+ return internal?'https://t.me/post#'+encodeURIComponent(comboOffer.purchase_page_id):comboOffer.purchase_url;
+};
 const sdk=window.notibot;
 const accessProvider=new NotibotAccessProvider(sdk);
 let embedded=window.parent!==window,connected=false,accessState='waiting',refreshVersion=0;
@@ -191,14 +206,15 @@ function schedule(){
 }
 // Featured item uses exactly the same access state as the tree.
 function renderFeatured(){
- const link=$('.osokin-featured-link');
- const e=items.find(item=>item.order===22);
- if(!link||!e||Number(link.dataset.order)!==22)return;
- const owned=purchased.has(e.order);
- link.classList.toggle('purchased',owned);
- link.querySelector('.osokin-featured-owned-mark').hidden=!owned;
- link.href=destination(e,purchased,false);
- link.setAttribute('aria-label',e.title+(owned?' — куплен, открыть эфир':' — открыть страницу эфира'));
+ for(const link of document.querySelectorAll('#osokin-featured-preview .osokin-featured-link')){
+  const e=items.find(item=>item.order===Number(link.dataset.order));
+  if(!e||!comboOrders.includes(e.order))continue;
+  const owned=purchased.has(e.order);
+  link.classList.toggle('purchased',owned);
+  link.querySelector('.osokin-featured-owned-mark').hidden=!owned;
+  link.href=featuredDestination(e,false);
+  link.setAttribute('aria-label',e.title+(owned?' — куплен, открыть':' — открыть акцию'));
+ }
 }
 function render(){
  renderFeatured();
@@ -217,28 +233,28 @@ function render(){
  schedule();
 }
 function controls(){
- $('#purchases').innerHTML=items.filter(e=>!e.is_free&&!e.hidden).map(e=>`<label><input type="checkbox" data-purchase="${e.order}" ${purchased.has(e.order)?'checked':''}>${escape(e.title)}</label>`).join('');
+ $('#purchases').innerHTML=items.filter(e=>!e.is_free&&!e.hidden).map(e=>`<label><input type="checkbox" data-purchase="${e.order}" ${purchased.has(e.order)?'checked':''}>${escape(e.title)}</label>`).join('')+`<label><input type="checkbox" data-purchase="26" ${hasCombo()?'checked':''}>Комбо (тестовая покупка)</label>`;
 }
 async function refresh(forceRefresh=false,{silent=false}={}){
  const version=++refreshVersion;
  if(!embedded){
   const state=await demoProvider.refresh();
   if(version!==refreshVersion)return false;
-  purchased=state.purchased;controls();render();updateStatus();return true;
+  purchased=expandCombo(state.purchased);controls();render();updateStatus();return true;
  }
  if(!connected){accessState='waiting';updateStatus();if(!silent)render();return false;}
  if(!silent){accessState='loading';updateStatus();render();}
  const before=new Set(purchased);
  let succeeded=false;
  try{
-  const state=await accessProvider.refresh(items,{forceRefresh});
+  const state=await accessProvider.refresh([...items,comboOffer],{forceRefresh});
   if(version!==refreshVersion)return false;
-  purchased=state.purchased;
+  purchased=expandCombo(state.purchased);
   accessState='ready';
   succeeded=true;
   // Let the separate featured crystal reuse the verified SDK response.
   // Do not make a second parallel Notibot purchase request for it.
-  const verifiedAccess={purchasedOrders:[...purchased]};
+  const verifiedAccess={purchasedOrders:[...purchased].filter(order=>order!==comboOffer.order),comboPurchased:hasCombo()};
   window.OSOKIN_VERIFIED_ACCESS=verifiedAccess;
   document.dispatchEvent(new CustomEvent('osokin:entitlements-updated',{
    detail:verifiedAccess
@@ -276,17 +292,21 @@ window.addEventListener('focus',refreshAfterReturn);
 window.addEventListener('pageshow',event=>{if(event.persisted)refreshAfterReturn();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(refreshTimer);purchaseRecheck.stop();}else refreshAfterReturn();});
 document.addEventListener('click',event=>{
- const link=event.target.closest('#om-screen a.orbit-node, #osokin-featured-preview .osokin-featured-link[data-order="22"]');
+ const link=event.target.closest('#om-screen a.orbit-node, #osokin-featured-preview .osokin-featured-link');
  if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
  event.preventDefault();
  if(embedded&&!connected){showMessage('Попробуйте ещё раз через несколько секунд.');return;}
  const episode=items.find(e=>e.order===Number(link.dataset.order));
  if(!episode){showMessage('Каталог ещё загружается. Попробуйте ещё раз.');return;}
  if(embedded&&!episode.is_free&&accessState!=='ready'){updateStatus();return;}
- if(embedded&&!episode.is_free&&!purchased.has(episode.order)&&pendingOrder===episode.order){
-  if(repurchaseOrder!==episode.order||Date.now()>=repurchaseConfirmUntil){
+ const featured=link.classList.contains('osokin-featured-link')&&comboOrders.includes(episode.order);
+ const isPurchase=!episode.is_free&&!purchased.has(episode.order);
+ const checkoutOrder=featured&&isPurchase?comboOffer.order:episode.order;
+ const target=featured?featuredDestination(episode,embedded):destination(episode,purchased,embedded);
+ if(embedded&&isPurchase&&pendingOrder===checkoutOrder){
+  if(repurchaseOrder!==checkoutOrder||Date.now()>=repurchaseConfirmUntil){
    // Avoid a browser-native dialog and an accidental duplicate payment.
-   repurchaseOrder=episode.order;
+   repurchaseOrder=checkoutOrder;
    repurchaseConfirmUntil=Date.now()+30000;
    // Only on a deliberate repeated checkout attempt, not on page load.
    showMessage('Если оплата уже прошла, не оплачивайте повторно. Если оплаты не было, нажмите на кристалл ещё раз.');
@@ -296,10 +316,9 @@ document.addEventListener('click',event=>{
  }
  try{
   if(embedded&&sdk){
-   const isPurchase=!episode.is_free&&!purchased.has(episode.order);
-   if(isPurchase){rememberPendingPayment(episode.order);startPurchaseRecheck(3000);}
-   sdk.openLink(destination(episode,purchased,true));
-  }else window.location.assign(destination(episode,purchased,false));
+   if(isPurchase){rememberPendingPayment(checkoutOrder);startPurchaseRecheck(3000);}
+   sdk.openLink(target);
+  }else window.location.assign(featured?featuredDestination(episode,false):destination(episode,purchased,false));
  }catch(error){showMessage('Не удалось открыть эфир. Попробуйте ещё раз.');}
 });
 // Telegram WebView may change a scroll area's HEIGHT during scrolling.
@@ -333,7 +352,7 @@ try{
   if(!items.some(e=>e.order===episode.order))items.push(episode);
  }
  items=items.slice().sort((a,b)=>a.order-b.order);
- if(pendingOrder!==null&&!items.some(item=>item.order===pendingOrder&&!item.is_free))forgetPendingPayment();
+ if(pendingOrder!==null&&pendingOrder!==comboOffer.order&&!items.some(item=>item.order===pendingOrder&&!item.is_free))forgetPendingPayment();
  await refresh(embedded);
  if(embedded&&connected)startPurchaseRecheck(3000);
 }catch(error){$('#om-screen').textContent='Не удалось загрузить каталог. Обновите страницу или проверьте локальный сервер.';console.error(error);}

@@ -194,25 +194,61 @@
   overflow-wrap:normal!important;
   word-break:normal!important;
 }
+
+/* Preview promotion: two overlapping, independently clickable crystals. */
+#osokin-mvp #osokin-featured-preview.osokin-combo{
+ background:radial-gradient(ellipse 66% 55% at 50% 43%,rgba(217,180,236,.16),transparent 76%);
+}
+#osokin-mvp #osokin-featured-preview .osokin-combo-pair{
+ display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;
+ padding:3px 10px 6px;box-sizing:border-box;
+}
+#osokin-mvp #osokin-featured-preview.osokin-combo .osokin-featured-link{
+ width:auto;flex:none;position:relative;min-width:0;color:var(--combo-topic);
+}
+#osokin-mvp #osokin-featured-preview.osokin-combo .osokin-featured-link + .osokin-featured-link{
+ margin-left:-13px;transform:translateY(7px);
+}
+#osokin-mvp #osokin-featured-preview.osokin-combo .osokin-featured-link:focus-visible{z-index:3;}
+#osokin-mvp #osokin-featured-preview.osokin-combo .osokin-featured-orb{
+ --topic:var(--combo-topic);width:clamp(78px,25vw,104px);height:clamp(78px,25vw,104px);
+}
+#osokin-mvp #osokin-featured-preview.osokin-combo .orbit-disc{
+ --topic:var(--combo-topic);border-color:var(--topic);
+ background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--topic) 16%,#202338),#202338 78%);
+ box-shadow:inset 0 0 15px color-mix(in srgb,var(--topic) 12%,transparent),0 0 13px color-mix(in srgb,var(--topic) 42%,transparent),0 0 24px color-mix(in srgb,var(--topic) 19%,transparent);
+}
+#osokin-mvp #osokin-featured-preview.osokin-combo .orbit-disc > svg{
+ width:57%!important;height:57%!important;max-width:65%;max-height:65%;
+ filter:drop-shadow(0 0 3px color-mix(in srgb,var(--topic) 72%,transparent));
+}
+#osokin-mvp #osokin-featured-preview.osokin-combo .osokin-featured-link.purchased .orbit-disc{
+ background:color-mix(in srgb,var(--topic) 27%,#202338);
+ box-shadow:0 0 5px var(--topic),0 0 22px color-mix(in srgb,var(--topic) 42%,transparent);
+}
+#osokin-mvp #osokin-featured-preview.osokin-combo .osokin-featured-link:first-child .osokin-featured-owned-mark{right:auto;left:-4px;bottom:-3px;}
+#osokin-mvp #osokin-featured-preview.osokin-combo .osokin-featured-title{margin-top:20px;line-height:1.55;}
 </style></head><body><main id="osokin-mvp"><div class="device"><section id="om-hero" class="hero new-cover" aria-label="Информация про вас"><img class="new-cover-image" src="assets/info-cover.webp?v=20261113" alt="Информация про вас"></section><div class="content"><p id="integration-status" role="status" hidden></p><section class="profile" aria-label="Профиль"><span class="avatar" aria-hidden="true">Г</span><div>Гость<small>Демо-режим · тестовые покупки</small></div></section><details class="demo"><summary>Тестовые статусы покупок</summary><label>Сценарий <select id="scenario"><option value="none">Без покупок</option><option value="some" selected>Несколько покупок</option><option value="all">Все куплены</option></select></label><div id="purchases"></div><button id="refresh">Обновить доступ</button><small>Статусы действуют только в этой демоверсии.</small></details><div class="access-tools" hidden><button id="refresh-access" type="button" hidden aria-hidden="true">Обновить доступ</button></div><section class="library-intro" aria-labelledby="library-intro-heading">
 <h2 id="library-intro-heading">Выберите то, что важно сейчас</h2>
 <p>Нажмите на тему, чтобы прочитать описание и открыть запись.</p>
 <div class="library-hints">
 <div><span class="hint-crystal free" aria-hidden="true"></span><span><strong>Бесплатные</strong> — смотрите сразу</span></div>
 <div><span class="hint-crystal locked" aria-hidden="true"></span><span><strong>Платные</strong> — стоимость перед оплатой</span></div>
-<div><span class="hint-crystal available" aria-hidden="true"></span><span><strong>Купленные вами</strong> — оплачивать снова не нужно</span></div></div></section><div class="filter-row"><select id="episode-filter" aria-label="Фильтр эфиров"></select><p id="count" role="status" aria-live="polite"></p></div><section class="library-progress" aria-label="Прогресс открытия библиотеки"><div class="library-progress-heading"><span class="library-progress-title">Моя коллекция эфиров</span><strong id="library-progress-value">0%</strong></div><div class="library-progress-track" id="library-progress-bar" role="progressbar" aria-label="Доля открытых эфиров" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="library-progress-fill" class="library-progress-fill"></span></div><div class="library-progress-foot"><span>0%</span><span id="library-progress-detail">0 эфиров открыто</span><span>100%</span></div></section><div class="map-legend"><span><i class="hint-crystal free" aria-hidden="true"></i>Бесплатный</span><span><i class="hint-crystal available" aria-hidden="true"></i>Куплен</span><span><i class="hint-crystal locked" aria-hidden="true"></i>Не куплен</span></div><section id="osokin-featured-preview" aria-label="Новинка — Практикум: подсмотреть в своё будущее">
-  <span class="osokin-featured-label">НОВИНКА</span>
-  <a class="osokin-featured-link" href="https://t.me/Info_aboutyou_bot/aboutme?startapp=a_11jlxfM6KniV4i1rMb4YY4_lp" data-order="22" data-product-id="1h2GWkrZXOiqf7egP6oihO" data-purchase-page-id="11jlxfM6KniV4i1rMb4YY4" data-access-page-id="1Eld7lKUSfg3MVxRUVKwKv" data-access-url="https://t.me/Info_aboutyou_bot/aboutme?startapp=a_1Eld7lKUSfg3MVxRUVKwKv_lp" aria-label="Практикум: подсмотреть в своё будущее — открыть страницу эфира">
-    <div class="osokin-featured-orb" aria-hidden="true">
-      <span class="orbit-disc"><svg class="crystal-future" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 32c7-10 15-15 25-15s18 5 25 15c-7 10-15 15-25 15S14 42 7 32Z" stroke-width="2.8"/><circle cx="32" cy="32" r="9" stroke-width="2.5"/><circle cx="32" cy="32" r="4" fill="currentColor" stroke="none"/></svg></span>
-      <span class="osokin-featured-owned-mark" aria-hidden="true" hidden>✓</span>
-    </div>
-    <span class="osokin-featured-title">Практикум: подсмотреть в своё будущее</span>
-  </a>
+<div><span class="hint-crystal available" aria-hidden="true"></span><span><strong>Купленные вами</strong> — оплачивать снова не нужно</span></div></div></section><div class="filter-row"><select id="episode-filter" aria-label="Фильтр эфиров"></select><p id="count" role="status" aria-live="polite"></p></div><section class="library-progress" aria-label="Прогресс открытия библиотеки"><div class="library-progress-heading"><span class="library-progress-title">Моя коллекция эфиров</span><strong id="library-progress-value">0%</strong></div><div class="library-progress-track" id="library-progress-bar" role="progressbar" aria-label="Доля открытых эфиров" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="library-progress-fill" class="library-progress-fill"></span></div><div class="library-progress-foot"><span>0%</span><span id="library-progress-detail">0 эфиров открыто</span><span>100%</span></div></section><div class="map-legend"><span><i class="hint-crystal free" aria-hidden="true"></i>Бесплатный</span><span><i class="hint-crystal available" aria-hidden="true"></i>Куплен</span><span><i class="hint-crystal locked" aria-hidden="true"></i>Не куплен</span></div><section id="osokin-featured-preview" class="osokin-combo" aria-label="Акция — Непобедимый человек и Непобедимый человек 2" data-combo-product-id="3kpRugMZ9kcqGz5uB8hHTH">
+  <span class="osokin-featured-label">АКЦИЯ</span>
+  <div class="osokin-combo-pair">
+    <a class="osokin-featured-link" style="--combo-topic:#dfb2ba" href="https://t.me/Info_aboutyou_bot/aboutme?startapp=a_7Echtd95a3DKgSgkR75adL_lp" data-order="23" aria-label="Непобедимый человек — открыть акцию">
+      <span class="osokin-featured-orb" aria-hidden="true"><span class="orbit-disc"><svg class="crystal-victory" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h14v8a7 7 0 0 1-14 0V5ZM9 8H4v3a6 6 0 0 0 5 6M23 8h5v3a6 6 0 0 1-5 6M16 20v6M10 28h12M12 26h8"/><path d="m16 8 1.1 2.3 2.5.4-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.4Z" fill="currentColor" stroke="none"/></svg></span><span class="osokin-featured-owned-mark" aria-hidden="true" hidden>✓</span></span>
+    </a>
+    <a class="osokin-featured-link" style="--combo-topic:#c5a7f2" href="https://t.me/Info_aboutyou_bot/aboutme?startapp=a_7Echtd95a3DKgSgkR75adL_lp" data-order="25" aria-label="Непобедимый человек 2 — открыть акцию">
+      <span class="osokin-featured-orb" aria-hidden="true"><span class="orbit-disc"><svg class="crystal-victory-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 6 5 5-9 5 9 6-5-3 15H8L5 9ZM9 27h14M8 21h16"/><path d="m16 15 2.5 2.5L16 20l-2.5-2.5Z" fill="currentColor" stroke="none"/></svg></span><span class="osokin-featured-owned-mark" aria-hidden="true" hidden>✓</span></span>
+    </a>
+  </div>
+  <span class="osokin-featured-title">Непобедимый человек<br>Непобедимый человек 2</span>
   <div class="osokin-featured-divider" aria-hidden="true"><span></span></div>
 </section><div id="om-screen"></div><h2 class="guide-section-title" id="guide-heading">Как пользоваться приложением</h2><section class="library-guide" aria-labelledby="guide-heading"><div class="guide-list">
 <details><summary><span class="guide-index">01</span><span>Как выбрать эфир</span><span class="guide-plus">+</span></summary><div class="guide-answer">Выберите интересующую тему. Внутри — описание записи и, если предусмотрены, тайм-коды нужных фрагментов.</div></details>
 <details><summary><span class="guide-index">02</span><span>Бесплатные и платные записи</span><span class="guide-plus">+</span></summary><div class="guide-answer">Бесплатные открываются сразу. Стоимость платной записи указана перед оплатой. После покупки эфир появится среди доступных вам.</div></details>
 <details><summary><span class="guide-index">03</span><span>Где найти купленное</span><span class="guide-plus">+</span></summary><div class="guide-answer">Вернитесь в библиотеку через тот же аккаунт Telegram или MAX, с которого покупали. Выберите фильтр «Доступные мне». Ссылка на запись также приходит после оплаты.</div></details>
 <details><summary><span class="guide-index">04</span><span>Если доступ не появился</span><span class="guide-plus">+</span></summary><div class="guide-answer">Закройте и заново откройте библиотеку из аккаунта, в котором совершали покупку. Не оплачивайте повторно: свяжитесь с поддержкой, назовите эфир и приложите чек или номер заказа.</div></details>
-</div></section><div class="support-action"><a class="support-button" href="https://t.me/m/DQivDEyUMDEy" target="_blank" rel="noopener noreferrer">Написать в поддержку в Telegram</a><a class="support-button" href="https://max.ru/u/f9LHodD0cOLH63lWkikU5w9f0X88vK2rYo8PIRSTydXIFiH7N0UIQFKwMr4" target="_blank" rel="noopener noreferrer">Написать в поддержку в МАХ</a></div><p class="footer">Демонстрация интерфейса. Реальные покупки не проверяются.</p></div></div></main><script src="assets/lucide.js"></script><script type="module" src="src/app-preview-future.js?v=20261212-preview25b"></script></body></html>
+</div></section><div class="support-action"><a class="support-button" href="https://t.me/m/DQivDEyUMDEy" target="_blank" rel="noopener noreferrer">Написать в поддержку в Telegram</a><a class="support-button" href="https://max.ru/u/f9LHodD0cOLH63lWkikU5w9f0X88vK2rYo8PIRSTydXIFiH7N0UIQFKwMr4" target="_blank" rel="noopener noreferrer">Написать в поддержку в МАХ</a></div><p class="footer">Демонстрация интерфейса. Реальные покупки не проверяются.</p></div></div></main><script src="assets/lucide.js"></script><script type="module" src="src/app-preview-future.js?v=20261212-combo1"></script></body></html>
