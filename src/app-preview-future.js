@@ -27,6 +27,9 @@ const topicSymbols={
  'доверие вселенной':'heart-handshake',
  'энергообмен':'repeat-2',
  'практикум: подсмотреть в своё будущее':'custom-future',
+ "непобедимый человек":"custom-victory",
+ "непобедимый человек 2":"custom-victory-2",
+ "предназначение":"custom-purpose",
  'небесная канцелярия':'custom-heaven-decree',
  'другая ветка реальности':'git-fork',
  'места силы (единый канал)':'mountain',
@@ -70,6 +73,9 @@ const crystalIcon=title=>{
     </svg>
  `;
  if(symbol==='custom-future') return `<svg class="crystal-future" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 32c7-10 15-15 25-15s18 5 25 15c-7 10-15 15-25 15S14 42 7 32Z" stroke-width="2.8"/><circle cx="32" cy="32" r="9" stroke-width="2.5"/><circle cx="32" cy="32" r="4" fill="currentColor" stroke="none"/></svg>`;
+ if(symbol==='custom-victory') return `<svg class="crystal-victory" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h14v8a7 7 0 0 1-14 0V5ZM9 8H4v3a6 6 0 0 0 5 6M23 8h5v3a6 6 0 0 1-5 6M16 20v6M10 28h12M12 26h8"/><path d="m16 8 1.1 2.3 2.5.4-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.4Z" fill="currentColor" stroke="none"/></svg>`;
+ if(symbol==='custom-victory-2') return `<svg class="crystal-victory-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 6 5 5-9 5 9 6-5-3 15H8L5 9ZM9 27h14M8 21h16"/><path d="m16 15 2.5 2.5L16 20l-2.5-2.5Z" fill="currentColor" stroke="none"/></svg>`;
+ if(symbol==='custom-purpose') return `<svg class="crystal-purpose" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m22 10-3.5 8.5L10 22l3.5-8.5Z" fill="currentColor" fill-opacity=".22"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3"/></svg>`;
  if(symbol==='custom-no-entry') return `
   <svg class="crystal-no-entry" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
    <circle cx="12" cy="12" r="8"/>
@@ -183,11 +189,11 @@ function schedule(){
  if(frame)return;
  frame=requestAnimationFrame(()=>{frame=0;layout();});
 }
-// Preview-only featured item uses exactly the same access state as the tree.
+// Featured item uses exactly the same access state as the tree.
 function renderFeatured(){
  const link=$('.osokin-featured-link');
  const e=items.find(item=>item.order===22);
- if(!link||!e)return;
+ if(!link||!e||Number(link.dataset.order)!==22)return;
  const owned=purchased.has(e.order);
  link.classList.toggle('purchased',owned);
  link.querySelector('.osokin-featured-owned-mark').hidden=!owned;
@@ -270,7 +276,7 @@ window.addEventListener('focus',refreshAfterReturn);
 window.addEventListener('pageshow',event=>{if(event.persisted)refreshAfterReturn();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(refreshTimer);purchaseRecheck.stop();}else refreshAfterReturn();});
 document.addEventListener('click',event=>{
- const link=event.target.closest('#om-screen a.orbit-node, #osokin-featured-preview .osokin-featured-link');
+ const link=event.target.closest('#om-screen a.orbit-node, #osokin-featured-preview .osokin-featured-link[data-order="22"]');
  if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
  event.preventDefault();
  if(embedded&&!connected){showMessage('Попробуйте ещё раз через несколько секунд.');return;}
@@ -310,16 +316,23 @@ new ResizeObserver(entries=>{
 document.fonts.ready.then(schedule);
 try{
  if(window.OSOKIN_CATALOG){items=window.OSOKIN_CATALOG;}
- else{const response=await fetch('data/episodes.json?v=20261129-live21',{cache:'no-store'});if(!response.ok)throw Error('catalog');items=await response.json();}
+ else{const response=await fetch('data/episodes.json?v=20261207-live22',{cache:'no-store'});if(!response.ok)throw Error('catalog');items=await response.json();}
  // The 21st episode was published on 29 Nov. A previously cached catalog
  // may still mark it hidden; use its genuine product ID to distinguish it.
  if(!Array.isArray(items))throw Error('INVALID_CATALOG');
  items=items.map(item=>item.order===21&&item.product_id==='1TnkPJ4HQ6TT0vJXzLT3Mw'
   ? {...item,hidden:false}:item);
- // The new item exists only in this preview module, never in the shared catalog.
- const previewEpisode={"order":22,"title":"Практикум: подсмотреть в своё будущее","description":"","is_free":false,"hidden":false,"purchase_url":"https://t.me/Info_aboutyou_bot/aboutme?startapp=a_11jlxfM6KniV4i1rMb4YY4_lp","access_url":"https://t.me/Info_aboutyou_bot/aboutme?startapp=a_1Eld7lKUSfg3MVxRUVKwKv_lp","purchase_page_id":"11jlxfM6KniV4i1rMb4YY4","access_page_id":"1Eld7lKUSfg3MVxRUVKwKv","product_id":"1h2GWkrZXOiqf7egP6oihO"};
- if(items.some(e=>e.order===22&&e.product_id!==previewEpisode.product_id))throw Error('PREVIEW_ORDER_CONFLICT');
- items=items.filter(e=>e.order!==22).concat(previewEpisode);
+ // Recover episode 22 if a previously cached catalog was supplied.
+ const publishedEpisode={"order":22,"title":"Практикум: подсмотреть в своё будущее","description":"","is_free":false,"hidden":false,"purchase_url":"https://t.me/Info_aboutyou_bot/aboutme?startapp=a_11jlxfM6KniV4i1rMb4YY4_lp","access_url":"https://t.me/Info_aboutyou_bot/aboutme?startapp=a_1Eld7lKUSfg3MVxRUVKwKv_lp","purchase_page_id":"11jlxfM6KniV4i1rMb4YY4","access_page_id":"1Eld7lKUSfg3MVxRUVKwKv","product_id":"1h2GWkrZXOiqf7egP6oihO"};
+ if(items.some(e=>e.order===22&&e.product_id!==publishedEpisode.product_id))throw Error('CATALOG_ORDER_CONFLICT');
+ if(!items.some(e=>e.order===22))items=items.concat(publishedEpisode);
+ // Staging-only additions: do not modify the live catalog.
+ const stagedEpisodes=[{"order":23,"title":"Непобедимый человек","description":"Для тех, кто вечно проигрывает и хочет выиграть в этой жизни","is_free":false,"hidden":false,"purchase_url":"https://t.me/Info_aboutyou_bot/aboutme?startapp=a_2SwCGw5XhfAIi9s0axWdj6_lp","access_url":"https://t.me/Info_aboutyou_bot/aboutme?startapp=a_27d1mtQjlgimuJDunMxf0R_lp","purchase_page_id":"2SwCGw5XhfAIi9s0axWdj6","access_page_id":"27d1mtQjlgimuJDunMxf0R","product_id":"185HbyIoD4EACi3DekWjKC"},{"order":24,"title":"Непобедимый человек 2","description":"","is_free":false,"hidden":false,"purchase_url":"https://t.me/Info_aboutyou_bot/aboutme?startapp=a_3ujKhIHKU8HkDuPMLrUUHs_lp","access_url":"https://t.me/Info_aboutyou_bot/aboutme?startapp=a_2B2FnEJEmHLd02wIALNVgd_lp","purchase_page_id":"3ujKhIHKU8HkDuPMLrUUHs","access_page_id":"2B2FnEJEmHLd02wIALNVgd","product_id":"2DljB0cYQAGZKXgQz6zYyU"},{"order":25,"title":"Предназначение","description":"","is_free":false,"hidden":false,"purchase_url":"https://t.me/Info_aboutyou_bot/aboutme?startapp=a_2TD20aMrqD7ISfaEbaKiBO_lp","access_url":"https://t.me/Info_aboutyou_bot/aboutme?startapp=a_0FYFl6oOl2HcUASBUzNWcj_lp","purchase_page_id":"2TD20aMrqD7ISfaEbaKiBO","access_page_id":"0FYFl6oOl2HcUASBUzNWcj","product_id":"3bwvZbgEt4mzvbh9KHSqdX"}];
+ for(const episode of stagedEpisodes){
+  if(items.some(e=>e.order===episode.order&&e.product_id!==episode.product_id))throw Error('PREVIEW_ORDER_CONFLICT');
+  if(!items.some(e=>e.order===episode.order))items.push(episode);
+ }
+ items=items.slice().sort((a,b)=>a.order-b.order);
  if(pendingOrder!==null&&!items.some(item=>item.order===pendingOrder&&!item.is_free))forgetPendingPayment();
  await refresh(embedded);
  if(embedded&&connected)startPurchaseRecheck(3000);
