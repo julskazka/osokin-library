@@ -334,10 +334,12 @@ new ResizeObserver(entries=>{
 document.fonts.ready.then(schedule);
 try{
  if(window.OSOKIN_CATALOG){items=window.OSOKIN_CATALOG;}
- else{const response=await fetch('data/episodes.json?v=20261207-live22',{cache:'no-store'});if(!response.ok)throw Error('catalog');items=await response.json();}
+ else{const response=await fetch('data/episodes.json?v=20261217-access11',{cache:'no-store'});if(!response.ok)throw Error('catalog');items=await response.json();}
  // The 21st episode was published on 29 Nov. A previously cached catalog
  // may still mark it hidden; use its genuine product ID to distinguish it.
  if(!Array.isArray(items))throw Error('INVALID_CATALOG');
+ // Correct the paid access page even when an older catalog is injected.
+ items=items.map(e=>e.product_id==='4gMIJYwAeMPiqpUXi0FTlg'?{...e,access_page_id:'6UKMZn2JXMERdLhat4jpqH',access_url:'https://t.me/Info_aboutyou_bot/aboutme?startapp=a_6UKMZn2JXMERdLhat4jpqH_lp'}:e);
  items=items.map(item=>item.order===21&&item.product_id==='1TnkPJ4HQ6TT0vJXzLT3Mw'
   ? {...item,hidden:false}:item);
  // Recover episode 22 if a previously cached catalog was supplied.
