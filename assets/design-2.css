@@ -142,7 +142,7 @@
   /* Сужаем крылья дерева, не меняя общий расчёт схемы и связей.
      Каждая третья карточка — левый узел, следующая — правый.
      SVG-линии строятся по реальным координатам после CSS-сдвига. */
-  #osokin-mvp .constellation .orbit-node:nth-child(3n) { left:calc(var(--x) + 6%)!important; }
+  #osokin-mvp .constellation .orbit-node:nth-child(3n):not(:last-child) { left:calc(var(--x) + 6%)!important; }
   #osokin-mvp .constellation .orbit-node:nth-child(3n + 1) { left:calc(var(--x) - 6%)!important; }
   #osokin-mvp .constellation .orbit-node { width:31%!important; max-width:150px!important; }
   #osokin-mvp .constellation .orbit-title,
@@ -176,7 +176,7 @@
 /* Telegram Desktop/WebView: окно часто шире 420px.
    Все боковые узлы остаются внутри карты, а длинная подпись не обрезается. */
 @media (max-width:650px) {
-  #osokin-mvp .constellation .orbit-node:nth-child(3n) {
+  #osokin-mvp .constellation .orbit-node:nth-child(3n):not(:last-child) {
     left:calc(var(--x) + 6%)!important;
   }
   #osokin-mvp .constellation .orbit-node:nth-child(3n + 1) {
@@ -214,16 +214,13 @@
 }
 @media (max-width:650px) {
   /* Чуть шире разводим боковые узлы относительно центральной оси. */
-  #osokin-mvp .constellation .orbit-node:nth-child(3n) {
+  #osokin-mvp .constellation .orbit-node:nth-child(3n):not(:last-child) {
     left:calc(var(--x) + 4%)!important;
   }
   #osokin-mvp .constellation .orbit-node:nth-child(3n + 1) {
     left:calc(var(--x) - 4%)!important;
   }
-  /* 20-й эфир — центральное окончание дерева, не боковая ветка. */
-  #osokin-mvp .constellation .orbit-node[data-order="20"]:nth-child(21) {
-    left:var(--x)!important;
-  }
+  /* Одиночный последний узел остаётся на оси дерева. */
 }
 
 
